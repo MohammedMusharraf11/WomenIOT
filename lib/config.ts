@@ -24,8 +24,8 @@ const configSchema = z.object({
         .filter((email) => email.length > 0)
     )
     .refine(
-      (emails) => emails.length >= 1 && emails.length <= 3,
-      "CONTACT_EMAILS must contain 1 to 3 comma-separated email addresses"
+      (emails) => emails.length >= 1 && emails.length <= 10,
+      "CONTACT_EMAILS must contain 1 to 10 comma-separated email addresses"
     )
     .refine(
       (emails) =>
