@@ -4,6 +4,8 @@ import { alertIdSchema, locationPayloadSchema } from "@/lib/validate";
 describe("alertIdSchema", () => {
   it("accepts valid 8-64 char alertIds", () => {
     expect(alertIdSchema.safeParse("12345678").success).toBe(true);
+    expect(alertIdSchema.safeParse("SOS_BTI1").success).toBe(true);
+    expect(alertIdSchema.safeParse("SOS_BTI12").success).toBe(true);
     expect(alertIdSchema.safeParse("A".repeat(64)).success).toBe(true);
     expect(alertIdSchema.safeParse("esp32_alert-0001").success).toBe(true);
   });

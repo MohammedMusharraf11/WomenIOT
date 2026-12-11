@@ -13,6 +13,7 @@ vi.mock("nodemailer", () => ({
 import { GET as healthGet } from "@/app/api/health/route";
 import { POST as alertPost } from "@/app/api/alert/route";
 import { POST as locationPost } from "@/app/api/location/route";
+import { sendPhoneLocation } from "@/app/gps/actions";
 
 describe("API routes", () => {
   const secret = "test-device-secret-24-chars-long";
@@ -192,5 +193,18 @@ describe("API routes", () => {
     const resNoFix = await locationPost(reqNoFix);
     expect(resNoFix.status).toBe(200);
     expect(sendMailMock).toHaveBeenCalledTimes(2);
+  });
+
+  it("sendPhoneLocation server action sends email for SOS_BTI1 without client secret", async () => {
+    const res = await sendPhoneLocation({
+      alertId: "SOS_BTI1",
+      lat: 12.9716,
+      lng: 77.5946,
+      fixAgeSec: 1,
+    });
+
+    expect(res).toEqual({ ok: true, alertId: "SOS_BTI1" });
+    expect(sendMailMock).toHaveBeenCalledTimes(1);
+    expect(sendMailMock.mock.calls[0][0].subject).toBe("SOS ALERT [SOS_BTI1]");
   });
 });
